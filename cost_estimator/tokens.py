@@ -24,7 +24,10 @@ def estimate_tokens(text: str) -> int:
 def _is_cjk(ch: str) -> bool:
     o = ord(ch)
     return (
-        0x4E00 <= o <= 0x9FFF   # CJK Unified Ideographs
+        0x4E00 <= o <= 0x9FFF    # CJK Unified Ideographs
+        or 0x3400 <= o <= 0x4DBF  # CJK Extension A
+        or 0x20000 <= o <= 0x2A6DF  # CJK Extension B
         or 0x3040 <= o <= 0x30FF  # Hiragana + Katakana
         or 0xAC00 <= o <= 0xD7AF  # Hangul
+        or 0xFF00 <= o <= 0xFFEF  # Full-width forms / punctuation
     )

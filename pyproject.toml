@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "llm-cost-estimator"
+version = "0.1.0"
+description = "Dependency-free token count and cost estimation for LLMs."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+
+[project.scripts]
+llmcost = "cost_estimator.cli:main"
+
+[tool.setuptools]
+packages = ["cost_estimator"]

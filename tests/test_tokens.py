@@ -19,3 +19,8 @@ def test_cost_scales_linearly():
 
 def test_empty():
     assert estimate_tokens("") == 0
+
+
+def test_fullwidth_punctuation_counts_as_cjk():
+    # 5 CJK + 1 full-width comma -> 6 tokens
+    assert estimate_tokens("你好世界啊，") == 6
